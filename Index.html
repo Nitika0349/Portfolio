@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nitika — Portfolio</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Global Reset ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root{
+      --accent: #333;
+      --muted: #555;
+      --card-bg: #ffffff;
+      --bg: #f9f9f9;
+      --accent-2: #6c63ff;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Skip link (accessibility) */
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip:focus {
+      left: 10px;
+      top: 10px;
+      width: auto;
+      height: auto;
+      padding: 8px 12px;
+      background: #000;
+      color: #fff;
+      border-radius: 4px;
+      z-index: 9999;
+    }
+
+    /* ===== Header ===== */
+    header {
+      width: 100%;
+      background: var(--card-bg);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 24px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background .18s ease, color .18s ease, transform .12s ease;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    nav a.active,
+    nav a[aria-current="page"] {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* contact block */
+    .contact-info {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: right;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .contact-info a { color: var(--muted); text-decoration: none; }
+    .contact-info a:hover { color: var(--accent); }
+
+    /* ===== Main ===== */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 36px auto;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero-section{
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border-radius: 14px;
+      padding: 34px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    .hero-text{ flex: 1; min-width: 280px; }
+    .hero-text h1{
+      font-size: 2.6rem;
+      color: #111;
+      margin-bottom: 12px;
+      line-height: 1.05;
+    }
+    .hero-text p{
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 640px;
+    }
+
+    .hero-actions{
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn{
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform .13s ease, background .18s ease, color .18s ease;
+    }
+
+    .btn-primary{
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover{ transform: translateY(-3px); background:#111; }
+
+    .btn-outline{
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid #e6e6e6;
+    }
+    .btn-outline:hover{ transform: translateY(-3px); background:#fafafa; }
+
+    /* Hero image */
+    .hero-img{ flex: 0 0 340px; display:flex; justify-content:center; align-items:center; }
+    .hero-img img{
+      width: 340px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #f1f1f1;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    /* Cards grid */
+    .content-columns{
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card{
+      background: #fff;
+      padding: 22px;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,0.07); }
+    .card h2{ font-size:1.15rem; color:var(--accent); margin-bottom:10px; font-weight:700; }
+    .card ul{ list-style:none; color:var(--muted); line-height:1.6; }
+
+    /* Footer */
+    footer{
+      margin-top: 34px;
+      background: transparent;
+      text-align: center;
+      padding: 22px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    footer a{ color: var(--accent-2); text-decoration: none; font-weight:600; }
+    footer a:hover{ text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero-section{ padding: 22px; gap: 18px; }
+      .hero-img{ flex-basis: 260px; }
+      .hero-img img{ width:260px; height:260px; }
+      .hero-text h1{ font-size:2.2rem; }
+    }
+    @media (max-width: 680px){
+      .header-inner{ padding: 12px 16px; }
+      nav ul{ gap: 10px; font-size: .95rem; }
+      .hero-section{ flex-direction: column-reverse; text-align:center; }
+      .hero-img{ margin-bottom: 8px; }
+      .hero-img img{ width:200px; height:200px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- skip link -->
+  <a href="#main" class="skip">Skip to content</a>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Nitika</a>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="Aboutme.html">About Me</a></li>
+          <li><a href="Projects.html">Projects</a></li>
+        </ul>
+      </nav>
+
+      <div class="contact-info" aria-hidden="false">
+        <a href="tel:+917015422380" title="Call">📞 +91-7015422380</a>
+        <a href="mailto:nitikamutreja7@gmail.com" title="Email">✉️ nitikamutreja7@gmail.com</a>
+        <a href="https://www.linkedin.com/in/nitika-m-300b98268/" target="_blank" rel="noopener noreferrer" title="LinkedIn">🔗 LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main">
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-text">
+        <h1 id="hero-heading">Hi, I'm Nitika 👋</h1>
+        <p>
+          I'm a Computer Science student focused on software and web development.
+          I enjoy building clean, user-friendly projects and learning new technologies to solve real problems.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="Projects.html">View My Work</a>
+          <a class="btn btn-outline" href="Aboutme.html">About Me</a>
+          <a class="btn btn-outline" href="https://github.com/Nitika0349" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-img" aria-hidden="true">
+        <!-- replace NitikaImage.jpg with your actual filename -->
+        <img src="NitikaImage.jpg" alt="Photo of Nitika">
+      </div>
+    </section>
+
+    <!-- ===== Info Cards ===== -->
+    <div class="content-columns" aria-label="Quick info">
+      <div class="card">
+        <h2>Education</h2>
+        <ul>
+          <li><strong>DAV PUBLIC SCHOOL</strong> – 10th (2020)</li>
+          <li><strong>DAV PUBLIC SCHOOL</strong> – 12th (2022)</li>
+          <li><strong>JMIT RADAUR</strong> – BCA (2022–2025)</li>
+          <li><strong>K.U.K (DCSA)</strong> – MCA (2025 – Pursuing)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Skills</h2>
+        <ul>
+          <li>Programming: Java, C++, Python</li>
+          <li>Web: HTML, CSS, JavaScript, React</li>
+          <li>Data Structures & Algorithms</li>
+          <li>SQL, Basics of DBMS</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Languages</h2>
+        <ul>
+          <li><strong>Hindi</strong> – Native</li>
+          <li><strong>English</strong> – Advanced (C1)</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>
+      Visit my
+      <a href="https://github.com/Nitika0349" target="_blank" rel="noopener noreferrer">GitHub</a>
+      and
+      <a href="https://www.linkedin.com/in/nitika-m-300b98268/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      to know more.
+    </p>
+  </footer>
+
+</body>
+</html>

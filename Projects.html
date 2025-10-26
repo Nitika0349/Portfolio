@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Projects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa, #e3e9f0);
+      color: #333;
+      padding: 40px 20px;
+      padding-top: 80px;
+    }
+  nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  }
+
+nav .container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+nav .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2575fc;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #2575fc;
+}
+
+
+   
+    h1 {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 50px;
+      color: #222;
+      position: relative;
+    }
+
+    h1::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #6c63ff;
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Project Container */
+    #projects {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .tab-contents ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    /* Project Cards */
+    .tab-contents ul li {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 320px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .tab-contents ul li:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Project Title */
+    .tab-contents ul li span {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #6c63ff;
+      margin-bottom: 15px;
+    }
+
+    /* Project Description */
+    .tab-contents ul li p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* View Button */
+    .tab-contents ul li a {
+      display: inline-block;
+      text-decoration: none;
+      background: #6c63ff;
+      color: #fff;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .tab-contents ul li a:hover {
+      background: #5848d6;
+      transform: scale(1.05);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .tab-contents ul {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .tab-contents ul li {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <a href="index.html" class="logo">Nitika</a>
+    <ul>
+      <li><a href="Index.html">Home</a></li>
+       <li><a href="Aboutme.html">About</a></li>
+      <li><a href="Projects.html" class="active">Projects</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <h1>My Projects</h1>
+  <div class="tab-contents" id="projects">
+    <ul>
+      <li>
+        <span>Calculator Project</span>
+        <p>
+          A fully functional calculator built with HTML, CSS, and JavaScript, 
+          performing basic arithmetic operations with a clean interface.
+        </p>
+        <a href="https://nitika0349.github.io/Calculator/" target="_blank">View Project</a>
+      </li>
+
+      <li>
+        <span>To-Do</span>
+        <p>A simple and interactive To-Do List application built with HTML, CSS, and JavaScript. Users can add, delete, and mark tasks as completed, helping to stay organized and manage daily tasks efficiently.</p>
+        <a href="https://nitika0349.github.io/Todo/" target="_blank">View Project</a>
+      </li>
+      
+      <li>
+        <span>Guess My Number Game</span>
+        <p>
+          An interactive game where users guess a number with real-time feedback, 
+          built using HTML, CSS, and JavaScript for a fun experience.
+        </p>
+        <a href="http://nitika0349.github.io/Guessmynumber/" target="_blank">View Project</a>
+      </li>
+
+      <li>
+        <span>Age Calculator</span>
+        <p>A responsive Age Calculator using HTML, CSS, and JavaScript. Calculates precise age based on user input and displays results instantly in a user-friendly layout.
+        </p>
+        <a href="https://nitika0349.github.io/Age-Calculator/" target="_blank">View Project</a>
+      </li>
+      
+
+      <li>
+        <span>Tic Tac Toe Game</span>
+        <p>
+          A classic Tic Tac Toe game implemented using HTML, CSS, and JavaScript. Users can play against another player in a clean and interactive interface. The game includes turn-based logic and detects winning or draw conditions automatically.
+        </p>
+        <a href="https://nitika0349.github.io/tic-tac-toe-game/" target="_blank">View Project</a>
+      </li>
+    </ul>
+  </div>
+</body>
+</html>
